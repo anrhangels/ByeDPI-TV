@@ -12,8 +12,8 @@ android {
         applicationId = "io.github.anrhangels.byedpitv"
         minSdk = 21
         targetSdk = 34
-        versionCode = 11
-        versionName = "1.2.0-tv.1"
+        versionCode = 12
+        versionName = "1.2.0-tv.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

@@ -126,6 +126,7 @@ class ReleaseUpdater(private val screen: MainActivity, private val button: Butto
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                android.util.Log.w("ReleaseUpdater", "Update failed", e)
                 notice(if (releaseCheckOnly) "Не удалось получить релиз. Проверьте подключение к GitHub."
                     else "Не удалось загрузить, проверить или открыть APK. Установка отменена.")
             } finally {
