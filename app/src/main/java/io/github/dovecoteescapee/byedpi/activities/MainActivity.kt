@@ -11,8 +11,6 @@ import android.net.VpnService
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
-import android.view.Menu
-import android.view.MenuItem
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -125,6 +123,12 @@ class MainActivity : AppCompatActivity() {
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.statusButton.requestFocus()
+        binding.version.text = "Версия " + io.github.dovecoteescapee.byedpi.BuildConfig.VERSION_NAME
+        val updater = ReleaseUpdater(this, binding.updateButton)
+        binding.updateButton.setOnClickListener { updater.checkRelease() }
+        binding.settingsButton.setOnClickListener { handleAction(R.id.action_settings) }
+        binding.logsButton.setOnClickListener { handleAction(R.id.action_save_logs) }
 
         val intentFilter = IntentFilter().apply {
             addAction(STARTED_BROADCAST)
@@ -171,15 +175,10 @@ class MainActivity : AppCompatActivity() {
         unregisterReceiver(receiver)
     }
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        menuInflater.inflate(R.menu.menu_main, menu)
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+    private fun handleAction(id: Int): Boolean {
         val (status, _) = appStatus
 
-        return when (item.itemId) {
+        return when (id) {
             R.id.action_settings -> {
                 if (status == AppStatus.Halted) {
                     val intent = Intent(this, SettingsActivity::class.java)
@@ -199,11 +198,15 @@ class MainActivity : AppCompatActivity() {
                         putExtra(Intent.EXTRA_TITLE, "byedpi.log")
                     }
 
-                logsRegister.launch(intent)
+                try {
+                    logsRegister.launch(intent)
+                } catch (_: android.content.ActivityNotFoundException) {
+                    Toast.makeText(this, "Нет приложения для сохранения файлов", Toast.LENGTH_LONG).show()
+                }
                 true
             }
 
-            else -> super.onOptionsItemSelected(item)
+            else -> false
         }
     }
 
@@ -234,7 +237,7 @@ class MainActivity : AppCompatActivity() {
         val preferences = getPreferences()
         val proxyIp = preferences.getStringNotNull("byedpi_proxy_ip", "127.0.0.1")
         val proxyPort = preferences.getStringNotNull("byedpi_proxy_port", "1080")
-        binding.proxyAddress.text = getString(R.string.proxy_address, proxyIp, proxyPort)
+        binding.proxyAddress.text = "SOCKS5   " + getString(R.string.proxy_address, proxyIp, proxyPort)
 
         when (status) {
             AppStatus.Halted -> {

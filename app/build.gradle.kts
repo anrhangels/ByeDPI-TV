@@ -6,13 +6,14 @@ plugins {
 android {
     namespace = "io.github.dovecoteescapee.byedpi"
     compileSdk = 34
+    ndkVersion = "25.1.8937393"
 
     defaultConfig {
-        applicationId = "io.github.dovecoteescapee.byedpi"
+        applicationId = "io.github.anrhangels.byedpitv"
         minSdk = 21
         targetSdk = 34
-        versionCode = 10
-        versionName = "1.2.0"
+        versionCode = 11
+        versionName = "1.2.0-tv.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

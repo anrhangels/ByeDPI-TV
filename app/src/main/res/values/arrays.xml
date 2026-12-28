@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <array name="themes">
-        <item name="system">System</item>
-        <item name="light">Light</item>
-        <item name="dark">Dark</item>
+        <item name="system">Системная</item>
+        <item name="light">Светлая</item>
+        <item name="dark">Тёмная</item>
     </array>
     <array name="themes_entries">
         <item name="system">system</item>
@@ -13,7 +13,7 @@
 
     <array name="byedpi_modes">
         <item name="vpn">VPN</item>
-        <item name="proxy">Proxy</item>
+        <item name="proxy">Прокси</item>
     </array>
     <array name="byedpi_modes_entries">
         <item name="vpn">vpn</item>
@@ -38,9 +38,9 @@
     </array>
 
     <array name="byedpi_hosts_modes">
-        <item name="disable">Disable</item>
-        <item name="blacklist">Blacklist</item>
-        <item name="whitelist">Whitelist</item>
+        <item name="disable">Отключено</item>
+        <item name="blacklist">Чёрный список</item>
+        <item name="whitelist">Белый список</item>
     </array>
     <array name="byedpi_hosts_modes_entries">
         <item name="disable">disable</item>

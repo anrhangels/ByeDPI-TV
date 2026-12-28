@@ -1,0 +1,5 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/tv_sky"/>
+    <item android:top="14dp" android:bottom="14dp" android:left="49dp" android:right="49dp"
+        android:drawable="@drawable/ic_notification"/>
+</layer-list>

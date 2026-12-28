@@ -1,0 +1,11 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true" android:drawable="@drawable/tv_action"/>
+    <item android:state_focused="true">
+        <shape>
+            <solid android:color="#3370CEBF"/>
+            <stroke android:width="3dp" android:color="#269D90"/>
+            <corners android:radius="8dp"/>
+        </shape>
+    </item>
+    <item android:drawable="@android:color/transparent"/>
+</selector>
